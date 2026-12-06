@@ -7,6 +7,10 @@ Reconstructed from the git history on 2026-11-26 (this file did not exist before
 
 ## [Unreleased]
 
+## [0.0.6] - 2026-12-06
+
+- The runtime base is the distroless `cc-debian13:nonroot` rebuild `sha256:46bae195…` (Debian 13.8, OpenSSL 3.5.10): it fixes CVE-2026-107494 and CVE-2026-124709 in `libssl3t64`, which the image scan refused in the old base (workspace FU-0227).
+
 ## [0.0.5] - 2026-11-27
 
 ### Changed
