@@ -530,8 +530,8 @@ Dependabot runs on 2026-10-08 and the merged Actions bump `4eb832b`. On 2026-10-
 ### F8 — The deployment kit, master-seed custody and the custodial posture are not reviewable here (pre-deploy gates)
 
 **Severity:** Info for this repository; **blocking before any deployment**
-**Disposition:** DEFERRED to the contingency-activation gate (ADR-0002 fallback; `OPERATOR_TASKS.md`
-"Mainnet Seal key servers", "two or more decline") and to Section D pre-mainnet. The kit was reviewed
+**Disposition:** DEFERRED (FU-0028, FU-0019) to the contingency-activation gate (ADR-0002 fallback; `OPERATOR_TASKS.md`
+"Mainnet Seal key servers", "two or more decline"; the rehearsal of the kit is FU-0028 and the trigger, the operators' Open-mode terms, is FU-0019) and to Section D pre-mainnet. The kit was reviewed
 read-only on 2026-10-09 (below); what remains can only be done at activation or by the maintainer.
 **Where:** `README.md:38-42` (`post-bootstrap/_contingency/seal-key-server/`, Permissioned mode,
 SOPS-stored seed).
@@ -962,10 +962,8 @@ The image stores and logs nothing about a person and is not deployed; the upstre
 
 - [x] signature, SBOM attestation and provenance on every pushed image (both registries decoded
   2026-10-09; `verify-digests.sh` 16/16) — F12
-- [ ] image and configuration scans clean at the review date — config and base-layer image scans are
+- [x] image and configuration scans clean at the review date — 2026-12-06 (0.0.6): the runtime base is the distroless `cc-debian13:nonroot` rebuild `sha256:46bae195…` (`Dockerfile:50`; `CHANGELOG.md` [0.0.6]), and a local Trivy scan of it found 0 HIGH/CRITICAL (workspace FU-0227, progress of 2026-12-06: the six images moved to it and were released with green scans, signatures and pushes, `seal-key-server` 0.0.6 among them); the binaries carry the crate list (`cargo auditable`, `Dockerfile:40-47`, F13), so the scan sees the crates too; the configuration scan was green in CI on 2026-10-09 (not re-read). A point-in-time result: the weekly rescan keeps it honest (F17).
 - [ ] reachability review of the upstream crate advisories done and an expiring allowlist gate enabled (OQ5, F13) — maintainer, before activation of the kit or the next upstream release, whichever is first
-  green (CI 2026-10-09); the crate graph is not covered — F13 (mainnet-blocked: contingency is a
-  mainnet fallback)
 - [x] licence texts shipped — F1
 - [ ] master-seed custody, backup and rotation runbook reviewed; custodial disclosure and threshold
   decided — the runbook was read 2026-10-09 (F8); the seed, RBAC, offline backup and the OQ2 decision
@@ -1085,7 +1083,9 @@ The image stores and logs nothing about a person and is not deployed; the upstre
    whose content was sealed under the independent committee and must be re-sealed? *Open
    (maintainer):* the kit and ADR-0002 prepare t = 2 with a remaining independent server and the
    custody notice only when this server alone meets the threshold; the final decision is taken at
-   activation (`OPERATOR_TASKS.md` "Mainnet Seal key servers").
+   activation (`OPERATOR_TASKS.md` "Mainnet Seal key servers"). **Recommendation (not a decision,
+   2026-12-06):** t = 2 with independently operated servers (ADR-0002), never a t = 1 committee run by
+   Meddleware alone, which is fully custodial.
 3. **OQ3** Should `latest` and `{major}.{minor}` tags be published at all for a security-critical,
    digest-deployed image (F5)? *(Decided 2026-10-22: stop publishing `latest` and `{major}.{minor}`; publish exact version tags only, deploy by digest. A floating tag
    gives a deployer nothing the digest does not and invites a silent move. Requirement for the next release: remove those tags from `docker-publish.yml` and point the weekly rescan at the newest exact version tag; done 2026-10-22 in `docker-publish.yml` and `rescan.yml`, commit pending; see F5.)*
@@ -1225,3 +1225,5 @@ The image stores and logs nothing about a person and is not deployed; the upstre
 - [x] Re-verification log entry added (2026-10-09).
 - [x] 2026-10-22 (close-out): OQ1, OQ3, OQ4 carry their decisions; log entry added; no counts change.
 - [x] 2026-11-26 (Part B pass): F18 added with the DOCS, RFC, IOP, PRIV and CONF lenses in the Template line; counts F1 to F18.
+
+- 2026-12-10 — gate and follow-up triage at `main` `a8f1332` (tag `v0.0.6`, 2026-12-06); read-only, nothing built or run here. The Section D gate "image and configuration scans clean at the review date" is ticked on the evidence of workspace FU-0227's progress of 2026-12-06 (distroless `cc-debian13:nonroot` rebuilt as `sha256:46bae195…`, local Trivy 0 HIGH/CRITICAL, `seal-key-server` 0.0.6 released with green scan, signature and push) and of the repository itself (`Dockerfile:50` pins that digest; `CHANGELOG.md` [0.0.6] records the `libssl3t64` fixes CVE-2026-107494 and CVE-2026-124709). F8 now cites FU-0028 (rehearse the kit on testnet) and FU-0019 (the operators' terms that trigger activation); its activation-time gates (Permissioned allowlist, master-seed custody and runbook review, admission-time verification in the kit's namespace, testnet rehearsal of the current image, registry credentials FU-0009, external review) stay unticked. OQ2 carries a recommendation only (t = 2 with independent operators, ADR-0002). Not run: the scan itself, `cosign verify`, the testnet rehearsal.
