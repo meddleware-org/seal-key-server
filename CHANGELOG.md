@@ -9,6 +9,7 @@ Reconstructed from the git history on 2026-11-26 (this file did not exist before
 
 ### Fixed
 
+- The runtime base is the distroless `cc-debian13:nonroot` rebuild `sha256:14722696…` (glibc 2.41-12+deb13u6): it fixes CVE-2026-136270 in `libc6`, which the image scan refused. The kit is not deployed; nothing is released.
 - Spelling (D117, FU-0064): README and SECURITY.md say `Meddleware` (they said `MeddleWare`).
 
 ## [0.0.6] - 2026-12-06
